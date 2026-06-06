@@ -1,0 +1,7 @@
+services:
+  nginx:
+    image: rootless_nginx
+    build:
+      dockerfile: Dockerfile
+    ports:
+    - "8080:80"
