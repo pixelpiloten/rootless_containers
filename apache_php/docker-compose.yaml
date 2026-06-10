@@ -1,0 +1,11 @@
+services:
+  rootless_apache_php:
+    image: rootless_apache_php
+    container_name: rootless_apache_php
+    user: "apache"
+    build:
+      dockerfile: Dockerfile
+    volumes:
+      - ./app:/var/www/html
+    ports:
+      - "8080:80"

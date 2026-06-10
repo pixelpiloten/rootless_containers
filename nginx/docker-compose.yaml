@@ -1,7 +1,11 @@
 services:
-  nginx:
+  rootless_nginx:
     image: rootless_nginx
+    container_name: rootless_nginx
+    user: "nginx"
     build:
       dockerfile: Dockerfile
+    volumes:
+      - ./app:/usr/share/nginx/html
     ports:
-    - "8080:80"
+      - "8080:80"
